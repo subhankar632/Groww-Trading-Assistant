@@ -24,11 +24,27 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Check Gradle project
+        run: |
+          echo "Checking project structure..."
+          ls -la
+          echo "Checking Gradle modules..."
+          gradle projects
+          echo "Checking Android build tasks..."
+          gradle tasks --all
+
       - name: Build APK
-        run: gradle assembleDebug
+        run: |
+          if [ -f ./gradlew ]; then
+            chmod +x ./gradlew
+            ./gradlew :app:assembleDebug
+          else
+            gradle :app:assembleDebug
+          fi
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Groww-Trading-Assistant
           path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
