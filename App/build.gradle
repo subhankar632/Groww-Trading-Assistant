@@ -1,0 +1,17 @@
+
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.groww.tradingassistant'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.groww.tradingassistant'
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+}
